@@ -18,7 +18,7 @@ using System.Windows.Forms;
 
 static class Launcher
 {
-    const string Title = "CappedDKP Uploader";
+    const string Title = "PwB Loot Uploader";
     const int Attempts = 20, PauseMs = 250;
     static readonly string[] Updatable = { "CappedDKP Uploader.exe", "app", "runtime", "README.txt", "LICENSE.txt",
                                            "THIRD-PARTY-NOTICES.txt" };

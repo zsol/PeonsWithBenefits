@@ -147,7 +147,7 @@ class InstanceLock:
                 fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
         except OSError:
             handle.close()
-            raise ToolError("Another CappedDKP uploader is already running with these settings (the window, "
+            raise ToolError("Another PwB Loot Uploader is already running with these settings (the window, "
                             "watch or submit); use that one or close it first") from None
         self.handle = handle
 
@@ -352,7 +352,7 @@ class Companion:
         self.say(f"Configuration saved to {self.home / CONFIG}.")
         self.say(f"SavedVariables: {config['savedVariables']}")
         if not Path(config["savedVariables"]).is_file():
-            self.say("That file does not exist yet: log in once with CappedDKP enabled, then log out.")
+            self.say("That file does not exist yet: log in once with PwB Loot enabled, then log out.")
         self.say(f"Pull requests go from {config['branch']} to {config['base']} in {config['repository']}.")
         if config["publicRepository"]:
             self.say(f"After approval and merge, this PC publishes public data to {config['publicRepository']}.")
@@ -691,11 +691,11 @@ def find_saved_variables(root, account=None):
     found = [path for name, path in saved_variables_candidates(folder)
              if not account or name.lower() == account.lower()]
     if not found:
-        raise ToolError("No SavedVariables\\CappedDKP.lua under that folder: log in once with CappedDKP enabled, "
+        raise ToolError("No SavedVariables\\CappedDKP.lua under that folder: log in once with PwB Loot enabled, "
                         "log out, then run setup again (or give --saved-variables FILE)")
     if len(found) > 1:
         names = ", ".join(str(path.relative_to(folder)) for path in found)
-        raise ToolError(f"Several WoW accounts have CappedDKP data ({names}); choose one with --account NAME "
+        raise ToolError(f"Several WoW accounts have PwB Loot data ({names}); choose one with --account NAME "
                         "or give --saved-variables FILE")
     return found[0]
 

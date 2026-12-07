@@ -43,7 +43,7 @@ import capped_dkp_ledger as store  # noqa: E402
 import capped_dkp_update as updates  # noqa: E402
 from capped_dkp_ledger import ToolError  # noqa: E402
 
-APP_NAME = "Peons with Benefits - DKP Uploader"
+APP_NAME = "PwB Loot Uploader"
 STARTUP_NAME = "CappedDKP Uploader"  # preserve existing Windows sign-in entries
 LAUNCHER = "CappedDKP Uploader.exe"  # the portable folder's launcher
 PREFS, PREFS_FORMAT = "uploader.json", "capped-dkp-uploader"
@@ -862,7 +862,7 @@ class Window:
         self.account_box = ttk.Combobox(wow, textvariable=self.account, state="disabled", width=28)
         self.account_box.grid(row=5, column=0, columnspan=2, sticky="w")
         self.account_box.bind("<MouseWheel>", lambda event: (self.on_wheel(event), "break")[1])
-        account_note = caption(wow, 6, "Several WoW accounts on this PC have CappedDKP data. Choose the one "
+        account_note = caption(wow, 6, "Several WoW accounts on this PC have PwB Loot data. Choose the one "
                                        "you raid with.")
         self.account_rows = (account_label, self.account_box, account_note)
 
@@ -1283,15 +1283,15 @@ class Window:
             text = "The World of Warcraft folder, or the SavedVariables\\CappedDKP.lua file itself."
         elif location.lower().endswith(".lua"):
             text = "Using this SavedVariables file." if Path(location).is_file() else \
-                "That file does not exist yet: log in once with CappedDKP enabled, then log out."
+                "That file does not exist yet: log in once with PwB Loot enabled, then log out."
         elif not Path(location).is_dir():
             text = "That folder does not exist."
         elif not names:
-            text = "No CappedDKP data in this folder yet: log in once with the addon enabled, then log out."
+            text = "No PwB Loot data in this folder yet: log in once with the addon enabled, then log out."
         elif len(names) == 1:
-            text = f"Found CappedDKP data for account {names[0]}."
+            text = f"Found PwB Loot data for account {names[0]}."
         else:
-            text = f"CappedDKP data found for {len(names)} accounts: choose yours below."
+            text = f"PwB Loot data found for {len(names)} accounts: choose yours below."
         self.found.configure(text=text)
 
     # Buttons ----------------------------------------------------------------------------------------
@@ -1518,7 +1518,7 @@ class Parser(argparse.ArgumentParser):
 
 
 def main(argv=None):
-    parser = Parser(description="CappedDKP Uploader window")
+    parser = Parser(description=APP_NAME)
     parser.add_argument("--home", metavar="DIR", help="settings folder (default %LOCALAPPDATA%\\CappedDKP)")
     parser.add_argument("--minimized", action="store_true", help="start minimized (used at Windows sign-in)")
     parser.add_argument("--portable", metavar="DIR", help="the portable folder (set by its launcher)")

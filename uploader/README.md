@@ -1,4 +1,4 @@
-# PwB Loot officer uploader 0.1.58
+# PwB Loot Uploader 0.1.58
 
 Use the ZIP and matching SHA-256 manifest from the **uploader-v0.1.58**
 GitHub release. The Windows uploader replays the addon's rules locally. It

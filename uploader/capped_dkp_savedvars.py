@@ -356,7 +356,7 @@ def compact_event(text: str, identity: int) -> dict:
 def rebuild_export(saved: dict) -> dict:
     database = saved.get(DATABASE)
     if not isinstance(database, dict):
-        raise IntegrityError(f"{DATABASE} is missing: log in once with CappedDKP enabled, then log out")
+        raise IntegrityError(f"{DATABASE} is missing: log in once with PwB Loot enabled, then log out")
     if type(database.get("version")) is not int or database["version"] not in (
             snapshot.DB_VERSION, snapshot.PACKED_VERSION):
         raise IntegrityError("Unsupported saved journal version; update the addon and start a new guild ledger")

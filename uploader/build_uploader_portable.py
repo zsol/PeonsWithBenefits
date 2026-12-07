@@ -46,7 +46,7 @@ _TOOLS = Path(__file__).resolve().parent
 if str(_TOOLS) not in sys.path:
     sys.path.insert(0, str(_TOOLS))
 
-from capped_dkp_uploader import brand_image  # noqa: E402
+from capped_dkp_uploader import APP_NAME, brand_image  # noqa: E402
 from capped_dkp_ledger import ToolError  # noqa: E402
 from capped_dkp_update import PROTOCOL  # noqa: E402
 import capped_dkp_ledger as ledger  # noqa: E402
@@ -473,7 +473,7 @@ class Build:
             bundled[-1] = bundled[-1].replace(", vcruntime140_1.dll", "")
         rule = "=" * 78
         notices = [
-            "Peons with Benefits DKP Uploader - third-party notices", rule, "",
+            f"{APP_NAME} - third-party notices", rule, "",
             "app\\pwb-logo.png is the existing guild-supplied Peons with Benefits logo. Its original rights",
             "are retained; the code's Apache-2.0 license does not relicense the artwork.", "",
             "The runtime folder holds these unmodified files from the Python for Windows installer (some modules",
@@ -498,9 +498,9 @@ class Build:
             numeric = numeric_version(self.version)
             (scratch / "AssemblyInfo.cs").write_text(
                 "using System.Reflection;\n"
-                '[assembly: AssemblyTitle("Peons with Benefits DKP Uploader")]\n'
+                f'[assembly: AssemblyTitle("{APP_NAME}")]\n'
                 '[assembly: AssemblyProduct("Peons with Benefits")]\n'
-                '[assembly: AssemblyDescription("Uploads CappedDKP data to the guild\'s GitHub ledger")]\n'
+                '[assembly: AssemblyDescription("Uploads PwB Loot records to the guild\'s GitHub ledger")]\n'
                 '[assembly: AssemblyCopyright("Apache License 2.0")]\n'
                 f'[assembly: AssemblyVersion("{numeric}")]\n'
                 f'[assembly: AssemblyFileVersion("{numeric}")]\n'
@@ -572,8 +572,8 @@ account only, so it does not travel with this folder: paste it once on each PC.
 
 def readme(version):
     return f"""\
-Peons with Benefits DKP Uploader {version} - portable, for 64-bit Windows 10 and 11
-=====================================================================
+{APP_NAME} {version} - portable, for 64-bit Windows 10 and 11
+=============================================================
 
 Double-click "CappedDKP Uploader.exe". Nothing is installed and Python is not needed: everything the uploader
 uses is inside this folder. The folder can live anywhere you can write to, for example Documents or a USB drive.
@@ -691,7 +691,7 @@ def remove_previous(path, force):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Build the portable CappedDKP Uploader for 64-bit Windows")
+    parser = argparse.ArgumentParser(description=f"Build the portable {APP_NAME} for 64-bit Windows")
     parser.add_argument("--out", metavar="DIR", default=str(REPO), help="where the zip and manifest go "
                         "(default: the repository root)")
     parser.add_argument("--version", help="version in the names (default: the addon's ## Version)")

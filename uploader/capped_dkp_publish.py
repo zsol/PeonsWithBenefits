@@ -50,7 +50,7 @@ SITE_VERSION = 2
 WEBHOOK_VARIABLE = "DISCORD_WEBHOOK_URL"
 WEBHOOK_PATTERN = re.compile(
     r"https://(?:(?:ptb|canary)\.)?(?:discord|discordapp)\.com/api/webhooks/[0-9]{17,20}/[A-Za-z0-9_-]{16,128}")
-DEFAULT_USERNAME = "Capped DKP Ledger"
+DEFAULT_USERNAME = "PwB Loot Ledger"
 USER_AGENT = "CappedDKP-Publisher/1.0"
 TIMEOUT_SECONDS = 30
 MESSAGE_LIMIT = 1900
@@ -837,9 +837,9 @@ def guild_links():
              'Find us, apply, or come say hello.</p>',
              '<div class="actions">',
              f'<a class="button" href="{DISCORD_INVITE}" rel="noopener noreferrer">Join our Discord &nearr;</a>',
-             f'<a class="button secondary" href="{ADDON_URL}" rel="noopener noreferrer">Get the DKP addon &nearr;</a>',
+             f'<a class="button secondary" href="{ADDON_URL}" rel="noopener noreferrer">Get PwB Loot &nearr;</a>',
              '</div><p class="note">Officers and Loot Masters: '
-             '<a href="#uploader">get the desktop uploader</a> to submit saved raid and loot records.</p>',
+             '<a href="#uploader">get the PwB Loot Uploader</a> to submit saved raid and loot records.</p>',
              '</div></section>']
     return page
 
@@ -848,14 +848,14 @@ def uploader_section():
     """Officer-only content, collapsed at the foot of the Guild tab; #uploader still opens it."""
     return [
         '<footer class="foot officer-tools"><details><summary>Officer tools</summary>',
-        '<section aria-labelledby="uploader"><h2 id="uploader">Officer uploader</h2>',
-        '<p><strong>For officers and Loot Masters.</strong> The PWB DKP Uploader reads the CappedDKP addon\'s '
-        'saved raid, DKP and loot records and submits them to the guild\'s private ledger for review. '
+        '<section aria-labelledby="uploader"><h2 id="uploader">PwB Loot Uploader</h2>',
+        '<p><strong>For officers and Loot Masters.</strong> The PwB Loot Uploader reads raid, DKP and loot records '
+        'saved by PwB Loot and submits them to the guild\'s private ledger for review. '
         'Approved records keep this page\'s standings and loot history up to date.</p>',
         '<p>Regular raiders do not need this tool to view standings or receive loot. '
         'It is a separate Windows desktop app, not the in-game addon.</p>',
         f'<div class="actions"><a class="button" href="{UPLOADER_URL}" rel="noopener noreferrer">'
-        'Download officer uploader &nearr;</a></div>',
+        'Download PwB Loot Uploader &nearr;</a></div>',
         '<p class="note">Windows 10 or 11 (64-bit). Opens the latest GitHub release; choose the '
         '<code>CappedDKP-Uploader-...-win64.zip</code> asset, not the source-code archives. '
         'No Git or Python installation is required.</p>',
@@ -1883,7 +1883,7 @@ def llms_text(title, site_url, pending, recruitment):
                   f"- [Loot history]({md_url(site_url)}history.json): the public ledger records, as JSON"]
     lines += ["", "## Join", "", f"- [Discord]({DISCORD_INVITE}): questions and raid sign-ups",
               f"- [PwB Loot addon]({ADDON_URL}): the guild's DKP addon on CurseForge",
-              f"- [Officer uploader]({UPLOADER_URL}): Windows desktop tool for officers and Loot Masters to "
+              f"- [PwB Loot Uploader]({UPLOADER_URL}): Windows desktop tool for officers and Loot Masters to "
               "submit saved addon records for review; not required for regular raiders"]
     listed = {DISCORD_INVITE}
     for link in recruitment.get("apply") or [GUILD_LINKS[0][1][0][1]]:

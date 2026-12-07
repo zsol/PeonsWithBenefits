@@ -2,7 +2,7 @@
 
 This public repository builds the Peons with Benefits guild page on GitHub Pages: DKP standings, each player's
 raid role and loot, the raid calendar from Raid-Helper, a gallery of memories, events and raid kills, and the open
-positions. It also shows guild facts, a public Capped DKP rules summary, recorded progression and account-level
+positions. It also shows guild facts, a public PwB Loot rules summary, recorded progression and account-level
 raid attendance, with external character-profile links.
 
 The site uses six tabs: **Overview** (guild facts and recruiting), **Raids** (upcoming raids, progression and
